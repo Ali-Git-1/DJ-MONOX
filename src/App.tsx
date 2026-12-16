@@ -14,7 +14,7 @@ function SignLights() {
     })),
     ...Array.from({ length: 13 }, (_, i) => ({
       x: -1.9 + i * 0.316,
-      y: 3.26,
+      y: 3.22,
     })),
     ...Array.from({ length: 3 }, (_, i) => ({
       x: -2.02,
@@ -261,7 +261,7 @@ function Entrance() {
 
         {/* Brand slogan */}
         <Text
-          position={[0, -0.36, 0.04]}
+          position={[0, -0.25, 0.04]}
           fontSize={0.075}
           letterSpacing={0.16}
           color="#D8B77E"
