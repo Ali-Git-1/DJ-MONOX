@@ -152,6 +152,61 @@ function Entrance() {
         </mesh>
       ))}
 
+      {/* Architectural LED strips */}
+      <mesh position={[0, 3.28, 2.08]}>
+        <boxGeometry args={[3.2, 0.035, 0.04]} />
+        <meshStandardMaterial
+          color="#e8c98e"
+          emissive="#e8c98e"
+          emissiveIntensity={2.5}
+        />
+      </mesh>
+
+      <mesh position={[-1.88, 1.5, 2.08]}>
+        <boxGeometry args={[0.035, 2.8, 0.04]} />
+        <meshStandardMaterial
+          color="#e8c98e"
+          emissive="#e8c98e"
+          emissiveIntensity={2}
+        />
+      </mesh>
+
+      <mesh position={[1.88, 1.5, 2.08]}>
+        <boxGeometry args={[0.035, 2.8, 0.04]} />
+        <meshStandardMaterial
+          color="#e8c98e"
+          emissive="#e8c98e"
+          emissiveIntensity={2}
+        />
+      </mesh>
+
+      {/* Ceiling LED */}
+      <mesh position={[0, 4.85, 0]}>
+        <boxGeometry args={[8, 0.025, 5]} />
+        <meshStandardMaterial
+          color="#d5b77e"
+          emissive="#d5b77e"
+          emissiveIntensity={0.45}
+        />
+      </mesh>
+
+      {/* Entrance spotlights */}
+      <spotLight
+        position={[-2.5, 4.5, 3]}
+        target-position={[0, 1, 2]}
+        angle={0.6}
+        intensity={25}
+        color="#ffe0ad"
+      />
+
+      <spotLight
+        position={[2.5, 4.5, 3]}
+        target-position={[0, 1, 2]}
+        angle={0.6}
+        intensity={25}
+        color="#ffe0ad"
+      />
+
       {/* Interior lighting */}
       <pointLight position={[0, 4, -1]} intensity={35} color="#ffe1b0" />
       <pointLight position={[-3, 3, 0]} intensity={12} color="#8dbdff" />
