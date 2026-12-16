@@ -2,7 +2,73 @@ import { useRef, useState } from "react";
 import "./App.css";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, OrbitControls, Text } from "@react-three/drei";
-import { Group } from "three";
+import { Group, Mesh, MeshStandardMaterial } from "three";
+
+function SignLights() {
+  const lights = useRef<Group>(null!);
+
+  const bulbs = [
+    ...Array.from({ length: 13 }, (_, i) => ({
+      x: -1.9 + i * 0.316,
+      y: 4.04,
+    })),
+    ...Array.from({ length: 13 }, (_, i) => ({
+      x: -1.9 + i * 0.316,
+      y: 3.26,
+    })),
+    ...Array.from({ length: 3 }, (_, i) => ({
+      x: -2.02,
+      y: 3.46 + i * 0.18,
+    })),
+    ...Array.from({ length: 3 }, (_, i) => ({
+      x: 2.02,
+      y: 3.46 + i * 0.18,
+    })),
+  ];
+
+  const colors = [
+    "#ff3030",
+    "#268bff",
+    "#35e65b",
+    "#ffe12f",
+    "#d94cff",
+    "#00e5dc",
+    "#ff8c28",
+  ];
+
+  useFrame(({ clock }) => {
+    lights.current.children.forEach((child, index) => {
+      const bulb = child as Mesh;
+      const material = bulb.material as MeshStandardMaterial;
+
+      const pulse = Math.sin(clock.elapsedTime * 5 + index * 1.8);
+
+      material.emissiveIntensity = pulse > 0.1 ? 4 : 0.1;
+
+      bulb.scale.setScalar(pulse > 0.1 ? 1.12 : 0.88);
+    });
+  });
+
+  return (
+    <group ref={lights}>
+      {bulbs.map((bulb, i) => {
+        const color = colors[i % colors.length];
+
+        return (
+          <mesh key={i} position={[bulb.x, bulb.y, 2.25]}>
+            <sphereGeometry args={[0.06, 24, 24]} />
+            <meshStandardMaterial
+              color={color}
+              emissive={color}
+              emissiveIntensity={3}
+              roughness={0.2}
+            />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+}
 
 function Entrance() {
   const [isOpen, setIsOpen] = useState(false);
@@ -114,43 +180,93 @@ function Entrance() {
         </mesh>
       </group>
 
-      {/* Brand sign */}
+      {/* Red Wooden Brand Sign */}
       <mesh position={[0, 3.65, 2]}>
-        <boxGeometry args={[4.2, 0.8, 0.35]} />
-        <meshStandardMaterial
-          color="#090909"
-          metalness={0.5}
-          roughness={0.25}
-        />
+        <boxGeometry args={[4.2, 0.9, 0.35]} />
+        <meshStandardMaterial color="#702020" roughness={0.9} metalness={0} />
       </mesh>
 
-      <Text
-        position={[0, 3.65, 2.2]}
-        fontSize={0.38}
-        color="#e7c98e"
-        anchorX="center"
-        anchorY="middle"
-        letterSpacing={0.12}
-      >
-        DJ MONOX
-        <meshStandardMaterial
-          color="#e7c98e"
-          emissive="#a77c35"
-          emissiveIntensity={1.5}
-        />
-      </Text>
-
-      {/* Sign lights */}
-      {Array.from({ length: 12 }).map((_, i) => (
-        <mesh key={i} position={[-1.85 + i * 0.34, 4.12, 2.2]}>
-          <sphereGeometry args={[0.035, 16, 16]} />
+      {/* Individual wooden planks */}
+      {[-0.27, 0, 0.27].map((y, i) => (
+        <mesh key={i} position={[0, 3.65 + y, 2.19]}>
+          <boxGeometry args={[3.95, 0.25, 0.025]} />
           <meshStandardMaterial
-            color={["#ffbd59", "#ff5c5c", "#6dbdff"][i % 3]}
-            emissive={["#ffbd59", "#ff5c5c", "#6dbdff"][i % 3]}
-            emissiveIntensity={2}
+            color={["#8b2929", "#762020", "#922f2f"][i]}
+            roughness={0.92}
           />
         </mesh>
       ))}
+
+      {/* Natural wood grain */}
+      {Array.from({ length: 18 }).map((_, i) => (
+        <mesh
+          key={i}
+          position={[
+            -1.75 + (i % 9) * 0.43,
+            3.48 + Math.floor(i / 9) * 0.35,
+            2.22,
+          ]}
+        >
+          <boxGeometry args={[0.25 + (i % 3) * 0.12, 0.008, 0.008]} />
+          <meshStandardMaterial
+            color={i % 2 === 0 ? "#bd6560" : "#4b1717"}
+            roughness={1}
+          />
+        </mesh>
+      ))}
+
+      {/* Wooden horizontal details */}
+      {[-0.32, 0.32].map((y) => (
+        <mesh key={y} position={[0, 3.65 + y, 2.19]}>
+          <boxGeometry args={[3.9, 0.018, 0.025]} />
+          <meshStandardMaterial color="#a87543" roughness={0.8} />
+        </mesh>
+      ))}
+
+      {/* Luxury Brand Typography */}
+      <group position={[0, 3.65, 2.24]}>
+        {/* Small DJ label */}
+        <Text
+          position={[0, 0.23, 0.04]}
+          fontSize={0.19}
+          letterSpacing={0.42}
+          color="#D8B77E"
+          anchorX="center"
+          anchorY="middle"
+          outlineWidth={0.008}
+          outlineColor="#4A2418"
+        >
+          D J
+        </Text>
+
+        {/* Main MONOX title */}
+        <Text
+          position={[0, -0.08, 0.05]}
+          fontSize={0.53}
+          letterSpacing={0.08}
+          color="#F1DDB8"
+          anchorX="center"
+          anchorY="middle"
+          outlineWidth={0.012}
+          outlineColor="#54251E"
+        >
+          MONOX
+        </Text>
+
+        {/* Brand slogan */}
+        <Text
+          position={[0, -0.36, 0.04]}
+          fontSize={0.075}
+          letterSpacing={0.16}
+          color="#D8B77E"
+          anchorX="center"
+          anchorY="middle"
+        >
+          MORE THAN A STORE
+        </Text>
+      </group>
+
+      <SignLights />
 
       {/* Architectural LED strips */}
       <mesh position={[0, 3.28, 2.08]}>
