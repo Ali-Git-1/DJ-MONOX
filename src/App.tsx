@@ -136,12 +136,15 @@ function Entrance() {
         <mesh position={[0.75, 1.5, 0]}>
           <boxGeometry args={[1.5, 3, 0.045]} />
           <meshPhysicalMaterial
-            color="#a9c5d0"
-            transparent
-            opacity={0.28}
+            color="#b9dce8"
+            metalness={0}
             roughness={0.08}
-            metalness={0.15}
-            transmission={0.35}
+            transmission={0.92}
+            thickness={0.08}
+            ior={1.45}
+            transparent
+            opacity={0.85}
+            envMapIntensity={1.5}
           />
         </mesh>
 
@@ -160,12 +163,15 @@ function Entrance() {
         <mesh position={[-0.75, 1.5, 0]}>
           <boxGeometry args={[1.5, 3, 0.045]} />
           <meshPhysicalMaterial
-            color="#a9c5d0"
-            transparent
-            opacity={0.28}
+            color="#b9dce8"
+            metalness={0}
             roughness={0.08}
-            metalness={0.15}
-            transmission={0.35}
+            transmission={0.92}
+            thickness={0.08}
+            ior={1.45}
+            transparent
+            opacity={0.85}
+            envMapIntensity={1.5}
           />
         </mesh>
 
