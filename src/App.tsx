@@ -11,13 +11,14 @@ function Entrance() {
   const rightDoor = useRef<Group>(null!);
 
   useFrame(() => {
-    const target = isOpen ? Math.PI / 2.2 : 0;
+    const leftTarget = isOpen ? -3 : -1.5;
+    const rightTarget = isOpen ? 3 : 1.5;
 
-    leftDoor.current.rotation.y +=
-      (-target - leftDoor.current.rotation.y) * 0.08;
+    leftDoor.current.position.x +=
+      (leftTarget - leftDoor.current.position.x) * 0.08;
 
-    rightDoor.current.rotation.y +=
-      (target - rightDoor.current.rotation.y) * 0.08;
+    rightDoor.current.position.x +=
+      (rightTarget - rightDoor.current.position.x) * 0.08;
   });
 
   return (
