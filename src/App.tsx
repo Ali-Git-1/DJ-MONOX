@@ -1,8 +1,14 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useMemo } from "react";
 import "./App.css";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, OrbitControls, Text } from "@react-three/drei";
-import { Group, Mesh, MeshStandardMaterial } from "three";
+import {
+  Group,
+  Mesh,
+  MeshStandardMaterial,
+  CanvasTexture,
+  SRGBColorSpace,
+} from "three";
 
 function SignLights() {
   const lights = useRef<Group>(null!);
@@ -70,6 +76,51 @@ function SignLights() {
   );
 }
 
+function createWoodTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 512;
+
+  const ctx = canvas.getContext("2d")!;
+
+  const gradient = ctx.createLinearGradient(0, 0, 1024, 512);
+  gradient.addColorStop(0, "#8f2928");
+  gradient.addColorStop(0.5, "#68201f");
+  gradient.addColorStop(1, "#9d3831");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1024, 512);
+
+  for (let i = 0; i < 180; i++) {
+    const y = Math.random() * 512;
+    const wave = Math.random() * 12 + 2;
+
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+
+    ctx.bezierCurveTo(
+      300,
+      y + wave,
+      700,
+      y - wave,
+      1024,
+      y + Math.random() * 5,
+    );
+
+    ctx.strokeStyle =
+      i % 3 === 0 ? "rgba(35, 8, 8, 0.22)" : "rgba(235, 135, 105, 0.12)";
+
+    ctx.lineWidth = Math.random() * 2 + 0.4;
+    ctx.stroke();
+  }
+
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = 8;
+
+  return texture;
+}
+
 function Entrance() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -87,6 +138,19 @@ function Entrance() {
       (rightTarget - rightDoor.current.position.x) * 0.08;
   });
 
+  const woodTexture = useMemo(() => createWoodTexture(), []);
+
+  const titleMaterial = useMemo(
+    () =>
+      new MeshStandardMaterial({
+        color: "#E8C77F",
+        metalness: 0.85,
+        roughness: 0.22,
+        emissive: "#6B4315",
+        emissiveIntensity: 0.12,
+      }),
+    [],
+  );
   return (
     <group>
       {/* Floor */}
@@ -189,37 +253,44 @@ function Entrance() {
       {/* Red Wooden Brand Sign */}
       <mesh position={[0, 3.65, 2]}>
         <boxGeometry args={[4.2, 0.9, 0.35]} />
-        <meshStandardMaterial color="#702020" roughness={0.9} metalness={0} />
+        <meshStandardMaterial
+          map={woodTexture}
+          roughness={0.82}
+          metalness={0}
+        />
       </mesh>
 
-      {/* Individual wooden planks */}
-      {[-0.27, 0, 0.27].map((y, i) => (
-        <mesh key={i} position={[0, 3.65 + y, 2.19]}>
-          <boxGeometry args={[3.95, 0.25, 0.025]} />
+      {/* Luxury Gold Sign Frame */}
+      <group position={[0, 3.65, 2.205]}>
+        <mesh position={[0, 0.34, 0]}>
+          <boxGeometry args={[3.85, 0.018, 0.025]} />
           <meshStandardMaterial
-            color={["#8b2929", "#762020", "#922f2f"][i]}
-            roughness={0.92}
+            color="#d6b46a"
+            metalness={0.85}
+            roughness={0.24}
           />
         </mesh>
-      ))}
 
-      {/* Natural wood grain */}
-      {Array.from({ length: 18 }).map((_, i) => (
-        <mesh
-          key={i}
-          position={[
-            -1.75 + (i % 9) * 0.43,
-            3.48 + Math.floor(i / 9) * 0.35,
-            2.22,
-          ]}
-        >
-          <boxGeometry args={[0.25 + (i % 3) * 0.12, 0.008, 0.008]} />
+        <mesh position={[0, -0.34, 0]}>
+          <boxGeometry args={[3.85, 0.018, 0.025]} />
           <meshStandardMaterial
-            color={i % 2 === 0 ? "#bd6560" : "#4b1717"}
-            roughness={1}
+            color="#d6b46a"
+            metalness={0.85}
+            roughness={0.24}
           />
         </mesh>
-      ))}
+
+        {[-1.91, 1.91].map((x) => (
+          <mesh key={x} position={[x, 0, 0]}>
+            <boxGeometry args={[0.018, 0.68, 0.025]} />
+            <meshStandardMaterial
+              color="#d6b46a"
+              metalness={0.85}
+              roughness={0.24}
+            />
+          </mesh>
+        ))}
+      </group>
 
       {/* Wooden horizontal details */}
       {[-0.32, 0.32].map((y) => (
@@ -245,17 +316,16 @@ function Entrance() {
           D J
         </Text>
 
-        {/* Main MONOX title */}
         <Text
           font="/fonts/CormorantGaramond-SemiBold.ttf"
-          position={[0, -0.08, 0.05]}
+          position={[0, -0.08, 0.065]}
           fontSize={0.62}
           letterSpacing={0.09}
-          color="#F1DDB8"
           anchorX="center"
           anchorY="middle"
           outlineWidth={0.008}
-          outlineColor="#54251E"
+          outlineColor="#704D20"
+          material={titleMaterial}
         >
           MONOX
         </Text>
