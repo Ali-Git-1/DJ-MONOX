@@ -89,7 +89,7 @@ export default function BrandSign({ woodTexture }: BrandSignProps) {
         </Text>
 
         <Text
-          font="/fonts/CormorantGaramond-SemiBold.ttf"
+          font={`${import.meta.env.BASE_URL}fonts/CormorantGaramond-SemiBold.ttf`}
           position={[0, -0.08, 0.065]}
           fontSize={0.62}
           letterSpacing={0.09}

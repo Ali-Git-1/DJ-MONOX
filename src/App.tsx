@@ -166,8 +166,6 @@ function App() {
         <ambientLight intensity={0.7} />
         <directionalLight position={[5, 8, 5]} intensity={2} />
 
-        <Environment preset="city" />
-
         <Entrance />
 
         <OrbitControls
