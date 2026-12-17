@@ -1,15 +1,22 @@
 import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Group } from "three";
+import { useEntranceStore } from "../../store/entranceStore";
 
 export default function EntranceDoors() {
   const [isOpen, setIsOpen] = useState(false);
+  const enterStore = useEntranceStore((state) => state.enterStore);
 
   const leftDoor = useRef<Group>(null!);
   const rightDoor = useRef<Group>(null!);
 
   const toggleDoor = (e: any) => {
     e.stopPropagation();
+
+    if (!isOpen) {
+      enterStore();
+    }
+
     setIsOpen((prev) => !prev);
   };
 

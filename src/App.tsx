@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import "./App.css";
-import { OrbitControls } from "@react-three/drei";
+import EntranceCamera from "./components/camera/EntranceCamera";
 import { Canvas } from "@react-three/fiber";
 import { createWoodTexture } from "./materials/wood";
 import BrandSign from "./components/entrance/BrandSign";
@@ -162,13 +162,7 @@ function App() {
         <directionalLight position={[5, 8, 5]} intensity={2} />
 
         <Entrance />
-        <OrbitControls
-          target={[0, 1.8, 0]}
-          enablePan={false}
-          minDistance={8}
-          maxDistance={20}
-          maxPolarAngle={Math.PI / 2}
-        />
+        <EntranceCamera />
       </Canvas>
     </main>
   );
