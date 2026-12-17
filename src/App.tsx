@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import "./App.css";
-import { Environment, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { createWoodTexture } from "./materials/wood";
 import BrandSign from "./components/entrance/BrandSign";
