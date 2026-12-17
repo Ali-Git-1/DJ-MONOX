@@ -179,20 +179,52 @@ function Entrance() {
       <mesh position={[0, 3.1, 2]}>
         <boxGeometry args={[3.5, 0.3, 0.35]} />
         <meshStandardMaterial
-          color="#a68b60"
-          metalness={0.8}
-          roughness={0.25}
+          color="#C5A46D"
+          metalness={0.92}
+          roughness={0.2}
+          envMapIntensity={1.8}
         />
       </mesh>
 
       <mesh position={[-1.75, 1.5, 2]}>
         <boxGeometry args={[0.3, 3.3, 0.35]} />
-        <meshStandardMaterial color="#a68b60" metalness={0.8} />
+        <meshStandardMaterial
+          color="#C5A46D"
+          metalness={0.92}
+          roughness={0.2}
+          envMapIntensity={1.8}
+        />
       </mesh>
 
       <mesh position={[1.75, 1.5, 2]}>
         <boxGeometry args={[0.3, 3.3, 0.35]} />
-        <meshStandardMaterial color="#a68b60" metalness={0.8} />
+        <meshStandardMaterial
+          color="#C5A46D"
+          metalness={0.92}
+          roughness={0.2}
+          envMapIntensity={1.8}
+        />
+      </mesh>
+
+      {/* Premium Entrance Frame Details */}
+      {[-1.58, 1.58].map((x) => (
+        <mesh key={x} position={[x, 1.5, 2.19]}>
+          <boxGeometry args={[0.025, 3.05, 0.035]} />
+          <meshStandardMaterial
+            color="#F1D9A5"
+            metalness={0.95}
+            roughness={0.16}
+          />
+        </mesh>
+      ))}
+
+      <mesh position={[0, 2.91, 2.19]}>
+        <boxGeometry args={[3.15, 0.025, 0.035]} />
+        <meshStandardMaterial
+          color="#F1D9A5"
+          metalness={0.95}
+          roughness={0.16}
+        />
       </mesh>
 
       {/* Glass doors */}
