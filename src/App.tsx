@@ -143,11 +143,11 @@ function Entrance() {
   const titleMaterial = useMemo(
     () =>
       new MeshStandardMaterial({
-        color: "#E8C77F",
-        metalness: 0.85,
-        roughness: 0.22,
-        emissive: "#6B4315",
-        emissiveIntensity: 0.12,
+        color: "#F4D58A",
+        metalness: 0.45,
+        roughness: 0.28,
+        emissive: "#A87928",
+        emissiveIntensity: 0.3,
       }),
     [],
   );
