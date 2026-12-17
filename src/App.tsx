@@ -1,28 +1,12 @@
-import { useRef, useState, useMemo } from "react";
+import { useMemo } from "react";
 import "./App.css";
-import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, OrbitControls } from "@react-three/drei";
-import { Group } from "three";
+import { Canvas } from "@react-three/fiber";
 import { createWoodTexture } from "./materials/wood";
 import BrandSign from "./components/entrance/BrandSign";
+import EntranceDoors from "./components/entrance/EntranceDoors";
 
 function Entrance() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const leftDoor = useRef<Group>(null!);
-  const rightDoor = useRef<Group>(null!);
-
-  useFrame(() => {
-    const leftTarget = isOpen ? -3 : -1.5;
-    const rightTarget = isOpen ? 3 : 1.5;
-
-    leftDoor.current.position.x +=
-      (leftTarget - leftDoor.current.position.x) * 0.08;
-
-    rightDoor.current.position.x +=
-      (rightTarget - rightDoor.current.position.x) * 0.08;
-  });
-
   const woodTexture = useMemo(() => createWoodTexture(), []);
 
   return (
@@ -101,68 +85,7 @@ function Entrance() {
         />
       </mesh>
 
-      {/* Glass doors */}
-      <group ref={leftDoor} position={[-1.5, 0, 2]}>
-        <mesh position={[0.75, 1.5, 0]}>
-          <boxGeometry args={[1.5, 3, 0.045]} />
-          <meshPhysicalMaterial
-            color="#b9dce8"
-            metalness={0}
-            roughness={0.08}
-            transmission={0.92}
-            thickness={0.08}
-            ior={1.45}
-            transparent
-            opacity={0.85}
-            envMapIntensity={1.5}
-          />
-        </mesh>
-
-        <mesh position={[0.75, 1.5, 0.04]}>
-          <boxGeometry args={[0.035, 3, 0.035]} />
-          <meshStandardMaterial color="#b9b9b9" metalness={0.9} />
-        </mesh>
-
-        <mesh position={[1.35, 1.35, 0.12]} onClick={() => setIsOpen(!isOpen)}>
-          <cylinderGeometry args={[0.025, 0.025, 0.45, 32]} />
-          <meshStandardMaterial
-            color="#D9B66E"
-            metalness={0.9}
-            roughness={0.18}
-          />
-        </mesh>
-      </group>
-
-      <group ref={rightDoor} position={[1.5, 0, 2]}>
-        <mesh position={[-0.75, 1.5, 0]}>
-          <boxGeometry args={[1.5, 3, 0.045]} />
-          <meshPhysicalMaterial
-            color="#b9dce8"
-            metalness={0}
-            roughness={0.08}
-            transmission={0.92}
-            thickness={0.08}
-            ior={1.45}
-            transparent
-            opacity={0.85}
-            envMapIntensity={1.5}
-          />
-        </mesh>
-
-        <mesh position={[-0.75, 1.5, 0.04]}>
-          <boxGeometry args={[0.035, 3, 0.035]} />
-          <meshStandardMaterial color="#b9b9b9" metalness={0.9} />
-        </mesh>
-
-        <mesh position={[-1.35, 1.35, 0.12]} onClick={() => setIsOpen(!isOpen)}>
-          <cylinderGeometry args={[0.025, 0.025, 0.45, 32]} />
-          <meshStandardMaterial
-            color="#D9B66E"
-            metalness={0.9}
-            roughness={0.18}
-          />
-        </mesh>
-      </group>
+      <EntranceDoors />
 
       <BrandSign woodTexture={woodTexture} />
 
