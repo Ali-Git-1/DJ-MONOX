@@ -255,7 +255,8 @@ function Entrance() {
         <boxGeometry args={[4.2, 0.9, 0.35]} />
         <meshStandardMaterial
           map={woodTexture}
-          roughness={0.82}
+          color="#A16A65"
+          roughness={0.88}
           metalness={0}
         />
       </mesh>
