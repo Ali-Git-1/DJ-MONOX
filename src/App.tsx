@@ -247,13 +247,14 @@ function Entrance() {
 
         {/* Main MONOX title */}
         <Text
+          font="/fonts/CormorantGaramond-SemiBold.ttf"
           position={[0, -0.08, 0.05]}
-          fontSize={0.53}
-          letterSpacing={0.08}
+          fontSize={0.62}
+          letterSpacing={0.09}
           color="#F1DDB8"
           anchorX="center"
           anchorY="middle"
-          outlineWidth={0.012}
+          outlineWidth={0.008}
           outlineColor="#54251E"
         >
           MONOX
@@ -261,7 +262,7 @@ function Entrance() {
 
         {/* Brand slogan */}
         <Text
-          position={[0, -0.25, 0.04]}
+          position={[0, -0.41, 0.05]}
           fontSize={0.075}
           letterSpacing={0.16}
           color="#D8B77E"
