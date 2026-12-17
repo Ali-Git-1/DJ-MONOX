@@ -155,24 +155,18 @@ function Entrance() {
 function App() {
   return (
     <main className="app-shell">
-      <Canvas
-        camera={{
-          position: [0, 3.2, 9],
-          fov: 42,
-        }}
-      >
+      <Canvas camera={{ position: [0, 3.9, 13], fov: 42 }}>
         <color attach="background" args={["#080808"]} />
 
         <ambientLight intensity={0.7} />
         <directionalLight position={[5, 8, 5]} intensity={2} />
 
         <Entrance />
-
         <OrbitControls
           target={[0, 1.8, 0]}
           enablePan={false}
-          minDistance={6}
-          maxDistance={12}
+          minDistance={8}
+          maxDistance={20}
           maxPolarAngle={Math.PI / 2}
         />
       </Canvas>
