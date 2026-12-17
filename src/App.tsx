@@ -218,8 +218,12 @@ function Entrance() {
         </mesh>
 
         <mesh position={[1.35, 1.35, 0.12]} onClick={() => setIsOpen(!isOpen)}>
-          <boxGeometry args={[0.06, 0.45, 0.08]} />
-          <meshStandardMaterial color="#d5bd8a" metalness={0.8} />
+          <cylinderGeometry args={[0.025, 0.025, 0.45, 32]} />
+          <meshStandardMaterial
+            color="#D9B66E"
+            metalness={0.9}
+            roughness={0.18}
+          />
         </mesh>
       </group>
 
@@ -245,8 +249,12 @@ function Entrance() {
         </mesh>
 
         <mesh position={[-1.35, 1.35, 0.12]} onClick={() => setIsOpen(!isOpen)}>
-          <boxGeometry args={[0.06, 0.45, 0.08]} />
-          <meshStandardMaterial color="#d5bd8a" metalness={0.8} />
+          <cylinderGeometry args={[0.025, 0.025, 0.45, 32]} />
+          <meshStandardMaterial
+            color="#D9B66E"
+            metalness={0.9}
+            roughness={0.18}
+          />
         </mesh>
       </group>
 
